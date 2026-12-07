@@ -1,0 +1,91 @@
+---
+title: "Visualization of Blueprint B cell expression data: HLA-E"
+subtitle: "Rendered 12/07/2026"
+author: "Jeremy M. Simon"
+format:
+  html:
+    embed-resources: true
+    toc: true
+editor: visual
+---
+
+# Set up workspace
+```{r}
+#| warning: false
+#| error: false
+library(tidyverse)
+```
+
+# Import data table 
+Exported from https://blueprint-data.bsc.es
+
+```{r}
+blueprint <- read_tsv('BP-DataPortal_Gene Expression.csv')
+```
+
+# Plot boxplot of HLA-E expression across B cell types
+```{r}
+blueprint %>%
+  mutate(CellType = factor(`Cell Types`,
+                           levels = c("germinal center B cell",
+                                      "naive B cell",
+                                      "CD38-negative naive B cell",
+                                      "memory B cell",
+                                      "unswitched memory B cell",
+                                      "class switched memory B cell")
+  )
+  ) %>%
+  mutate(CellClass = case_when(
+    CellType %in% c("naive B cell","CD38-negative naive B cell") ~ "Naive",
+    CellType %in% c("memory B cell", "unswitched memory B cell", "class switched memory B cell") ~ "Memory",
+    CellType == "germinal center B cell" ~ "Germinal center"
+    )
+  ) %>%
+  mutate(CellClass = as.factor(CellClass)) %>%
+  ggplot(aes(x = CellClass, y = log2(FPKM), fill = CellClass)) +
+  geom_boxplot(outlier.shape=NA) +
+  geom_point(position = position_jitter(width = 0.2)) +
+  theme_bw() +
+  theme(axis.text.x = element_text(angle = 90, vjust = 0.5, hjust=1)) +
+  ylab("HLA-E expression (log2 FPKM)") +
+  xlab("B cell type") +
+  labs(fill = "B cell type")
+
+```
+
+```{r}
+#| echo: false
+#| output: false
+pdf("Blueprint_HLA-E_expression_BcellTypes_aggregated_boxplot.pdf", width=3, height=4)
+blueprint %>%
+  mutate(CellType = factor(`Cell Types`,
+                           levels = c("germinal center B cell",
+                                      "naive B cell",
+                                      "CD38-negative naive B cell",
+                                      "memory B cell",
+                                      "unswitched memory B cell",
+                                      "class switched memory B cell")
+  )
+  ) %>%
+  mutate(CellClass = case_when(
+    CellType %in% c("naive B cell","CD38-negative naive B cell") ~ "Naive",
+    CellType %in% c("memory B cell", "unswitched memory B cell", "class switched memory B cell") ~ "Memory",
+    CellType ==	"germinal center B cell" ~ "Germinal center"
+    )
+  ) %>%
+  mutate(CellClass = as.factor(CellClass)) %>%
+  ggplot(aes(x = CellClass, y = log2(FPKM), fill = CellClass)) +
+  geom_boxplot(outlier.shape=NA) +
+  geom_point(position = position_jitter(width = 0.2)) +
+  theme_bw() +
+  theme(axis.text.x = element_text(angle = 90, vjust = 0.5, hjust=1)) +
+  ylab("HLA-E expression (log2 FPKM)") +
+  xlab("B cell type") +
+  labs(fill = "B cell type")
+dev.off()
+```
+
+# Get session info
+```{r}
+sessionInfo()
+```
