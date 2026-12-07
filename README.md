@@ -10,6 +10,9 @@ https://jeremymsimon.github.io/Hahn_DLBCL_HLAE/Li_DLBCL_CELLXGENE_2025_KLRC1_TNK
 ### HLA expression, copy number, and SNP analysis and visualization in DLBCL tumors
 https://jeremymsimon.github.io/Hahn_DLBCL_HLAE/Exploration_SEC62_HLA-E_DLBCL2018.html
 
+### HLA-E expression in Blueprint Epigenome data from B cells
+https://jeremymsimon.github.io/Hahn_DLBCL_HLAE/Blueprint_HLA-E_expression_BcellTypes.html
+
 ### Analysis of CRISPR secondary screen data
 #### TMD8 cells  
 https://jeremymsimon.github.io/Hahn_DLBCL_HLAE/SecondaryScreen_TMD8_figures_100725.html
